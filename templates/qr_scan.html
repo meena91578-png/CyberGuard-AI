@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI - QR Scanner</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #080f20;
+            color: white;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #14223c;
+            border: 1px solid #29466c;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        h1 { color: #55c8ff; }
+
+        p { color: #aabbd2; line-height: 1.6; }
+
+        .upload {
+            margin: 30px 0;
+            padding: 30px;
+            border: 2px dashed #4388d9;
+            border-radius: 12px;
+            background: #091426;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #087cf0, #6658ed);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #55c8ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛡 CyberGuard AI</h1>
+        <h2>QR Code Phishing Detector</h2>
+
+        <p>
+            Upload a QR code image to extract its URL
+            and analyse potential security threats.
+        </p>
+
+        <form action="/qr-scan" method="POST"
+              enctype="multipart/form-data">
+
+            <div class="upload">
+                <h3>📷 Upload QR Code</h3>
+                <p>Select a QR code image from your device.</p>
+
+                <input type="file" name="qr_image"
+                       accept="image/png,image/jpeg,image/jpg"
+                       required>
+            </div>
+
+            <button type="submit">🔍 Scan QR Code</button>
+        </form>
+
+        <a href="/" class="back">← Back to Home</a>
+    </div>
+</body>
+</html>

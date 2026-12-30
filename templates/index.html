@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI | Website Security Scanner</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080f20;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #101a30;
+            border-bottom: 1px solid #243451;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #55c8ff;
+        }
+
+        nav a {
+            color: #d5e4f5;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 45px;
+        }
+
+        .shield {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #55c8ff;
+        }
+
+        .hero p {
+            color: #aabbd2;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .scanner {
+            max-width: 720px;
+            margin: 25px auto 60px;
+            padding: 35px;
+            background: #14223c;
+            border: 1px solid #29466c;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        .scanner h2 {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .scanner p {
+            text-align: center;
+            color: #aabbd2;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #d9e9fa;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 16px;
+            background: #091426;
+            border: 1px solid #385477;
+            border-radius: 9px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .url-input:focus {
+            border-color: #55c8ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 16px;
+            background: linear-gradient(90deg, #087cf0, #6658ed);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 22px rgba(50,130,255,0.35);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            padding: 20px 8% 65px;
+        }
+
+        .feature {
+            background: #14223c;
+            border: 1px solid #29466c;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            width: 230px;
+        }
+
+        .feature h3 {
+            color: #55c8ff;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #aabbd2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #101a30;
+            color: #91a5c1;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+
+            .scanner {
+                margin: 20px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡 CyberGuard AI</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="/history">📋 Scan History</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="shield">🛡️</div>
+
+    <h1>Protect Your <span>Digital World</span></h1>
+
+    <p>
+        AI-Based Phishing Website Detection System<br>
+        Identify suspicious URLs and improve your online security.
+    </p>
+
+</section>
+
+<section class="scanner">
+
+    <h2>🔍 Website Security Scanner</h2>
+
+    <p>Enter a website URL to analyze its security risk.</p>
+
+    <form action="/predict" method="POST">
+
+        <label for="url">Enter Website URL</label>
+
+        <input
+            type="text"
+            id="url"
+            name="url"
+            class="url-input"
+            placeholder="https://example.com"
+            required
+        >
+
+        <button type="submit">
+            🔎 Scan Website
+        </button>
+
+    </form>
+<div style="text-align: center; margin-top: 30px;">
+
+    <p>OR</p>
+
+    <a href="/qr-scanner"
+       style="
+       display: block;
+       margin-top: 18px;
+       padding: 16px;
+       background: #0b2945;
+       border: 1px solid #55c8ff;
+       border-radius: 9px;
+       color: #55c8ff;
+       text-decoration: none;
+       font-weight: bold;
+       ">
+       📷 Scan QR Code for Phishing
+    </a>
+
+</div>
+    {% if result %}
+        <h3>Scan Result</h3>
+        <p>{{ result }}</p>
+
+        {% if scanned_url %}
+            <p>Submitted URL: {{ scanned_url }}</p>
+        {% endif %}
+    {% endif %}
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="feature">
+        <h3>🔐 URL Analysis</h3>
+        <p>Analyze website URLs for suspicious indicators.</p>
+    </div>
+
+    <div class="feature">
+        <h3>🤖 Smart Detection</h3>
+        <p>Use intelligent detection rules to identify potential threats.</p>
+    </div>
+
+    <div class="feature">
+        <h3>📊 Risk Assessment</h3>
+        <p>Display risk scores and reasons for detected indicators.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 CyberGuard AI | AI-Based Website Security Scanner
+</footer>
+
+</body>
+</html>

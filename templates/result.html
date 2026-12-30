@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberGuard AI - Scan Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #080f20;
+            color: white;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px;
+            background: #14223c;
+            border: 1px solid #29466c;
+            border-radius: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #55c8ff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aabbd2;
+        }
+
+        .score {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .score h2 {
+            font-size: 48px;
+            margin: 12px;
+            color: {{ risk_color }};
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 20px;
+            background: {{ risk_color }};
+            color: white;
+            font-weight: bold;
+        }
+
+        .bar {
+            height: 12px;
+            background: #091426;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .fill {
+            height: 100%;
+            width: {{ score }}%;
+            background: {{ risk_color }};
+        }
+
+        .details {
+            margin-top: 30px;
+            padding: 20px;
+            background: #091426;
+            border-radius: 12px;
+        }
+
+        .details h3 {
+            color: #55c8ff;
+        }
+
+        .details li {
+            padding: 10px 0;
+            color: #d5e4f5;
+        }
+
+        .url {
+            overflow-wrap: anywhere;
+            color: #aabbd2;
+        }
+
+        /* VOICE ASSISTANT */
+
+        .voice-box {
+            margin-top: 30px;
+            padding: 22px;
+            background: #0b1930;
+            border: 1px solid #2872a8;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .voice-box h3 {
+            color: #55c8ff;
+        }
+
+        .voice-box p {
+            color: #aabbd2;
+        }
+
+        select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #55c8ff;
+            background: #14223c;
+            color: white;
+            font-size: 15px;
+        }
+
+        .voice-btn {
+            padding: 12px 25px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .play-btn {
+            background: #087cf0;
+        }
+
+        .stop-btn {
+            background: #dc3545;
+        }
+
+        .voice-btn:hover {
+            opacity: 0.85;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(90deg, #087cf0, #6658ed);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #91a5c1;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡 CyberGuard AI</h1>
+
+    <p class="subtitle">
+        Website Security Analysis Report
+    </p>
+
+    <div class="score">
+
+        <h2>{{ score }}/100</h2>
+
+        <span class="risk">{{ risk_level }}</span>
+
+        <div class="bar">
+            <div class="fill"></div>
+        </div>
+
+    </div>
+
+    <div class="details">
+
+        <h3>🔍 Detection Reasons</h3>
+
+        <ul>
+            {% for reason in reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <div class="details">
+
+        <h3>🌐 Scanned Website</h3>
+
+        <p class="url">{{ scanned_url }}</p>
+
+    </div>
+
+    <!-- BILINGUAL VOICE ASSISTANT -->
+
+    <div class="voice-box">
+
+        <h3>🎙️ CyberGuard AI Voice Assistant</h3>
+
+        <p>
+            Listen to your website security report
+        </p>
+
+        <select id="language">
+            <option value="en">English Voice</option>
+            <option value="ta">Tamil Voice</option>
+        </select>
+
+        <br>
+
+        <button class="voice-btn play-btn" onclick="playVoice()">
+            ▶ Play Report
+        </button>
+
+        <button class="voice-btn stop-btn" onclick="stopVoice()">
+            ■ Stop
+        </button>
+
+        <p id="voiceStatus">Voice Assistant Ready</p>
+
+    </div>
+
+    <a href="/" class="back">
+        ← Scan Another Website
+    </a>
+
+    <footer>
+        © 2026 CyberGuard AI | Website Security Scanner
+    </footer>
+
+</div>
+
+<script>
+
+    const score = {{ score | tojson }};
+    const riskLevel = {{ risk_level | tojson }};
+    const scannedUrl = {{ scanned_url | tojson }};
+    const reasons = {{ reasons | tojson }};
+
+    function playVoice() {
+
+        if (!("speechSynthesis" in window)) {
+            document.getElementById("voiceStatus").innerText =
+                "Your browser does not support voice assistance.";
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const language = document.getElementById("language").value;
+
+        let message = "";
+
+        if (language === "ta") {
+
+            let tamilRisk = "";
+
+            if (riskLevel === "Low Risk") {
+                tamilRisk = "குறைந்த ஆபத்து.";
+            } else if (riskLevel === "Medium Risk") {
+                tamilRisk = "மிதமான ஆபத்து.";
+            } else {
+                tamilRisk = "அதிக ஆபத்து.";
+            }
+
+            message =
+                "வணக்கம்! சைபர் கார்டு ஏ ஐ க்கு வரவேற்கிறோம். " +
+                "நீங்கள் ஸ்கேன் செய்த இணையதளத்தின் பாதுகாப்பு அறிக்கை. " +
+                "ஆபத்து மதிப்பெண் " + score + " நூற்றுக்கு. " +
+                "பாதுகாப்பு நிலை " + tamilRisk + " " +
+                "இணையதள முகவரி " + scannedUrl + ". " +
+                "கண்டறியப்பட்ட காரணங்கள். " +
+                reasons.join(". ") + ". " +
+                "தயவுசெய்து கவனமாக இருங்கள். " +
+                "தெரியாத இணையதளங்களில் உங்கள் தனிப்பட்ட தகவல்களை பகிர வேண்டாம்.";
+
+        } else {
+
+            message =
+                "Welcome to CyberGuard AI. " +
+                "Here is your website security report. " +
+                "The risk score is " + score + " out of 100. " +
+                "The risk level is " + riskLevel + ". " +
+                "The scanned website is " + scannedUrl + ". " +
+                "Detection reasons are. " +
+                reasons.join(". ") + ". " +
+                "Please be careful and avoid sharing personal information " +
+                "on suspicious websites.";
+        }
+
+        const speech = new SpeechSynthesisUtterance(message);
+
+        const voices = window.speechSynthesis.getVoices();
+
+if (language === "ta") {
+
+    const tamilVoice = voices.find(voice =>
+        voice.lang.toLowerCase().startsWith("ta")
+    );
+
+    if (!tamilVoice) {
+        document.getElementById("voiceStatus").innerText =
+            "Tamil voice not available. Please enable Tamil speech voice on your device.";
+        return;
+    }
+
+    speech.voice = tamilVoice;
+    speech.lang = tamilVoice.lang;
+
+} else {
+
+    const englishVoice = voices.find(voice =>
+        voice.lang.toLowerCase().startsWith("en")
+    );
+
+    if (englishVoice) {
+        speech.voice = englishVoice;
+    }
+
+    speech.lang = "en-IN";
+}
+        speech.rate = 0.9;
+        speech.pitch = 1;
+
+        speech.onstart = function() {
+            document.getElementById("voiceStatus").innerText =
+                "🔊 Voice Assistant Speaking...";
+        };
+
+        speech.onend = function() {
+            document.getElementById("voiceStatus").innerText =
+                "Voice Report Completed";
+        };
+
+        speech.onerror = function() {
+            document.getElementById("voiceStatus").innerText =
+                "Voice playback unavailable. Check your browser voice settings.";
+        };
+
+        window.speechSynthesis.speak(speech);
+    }
+
+    function stopVoice() {
+
+        window.speechSynthesis.cancel();
+
+        document.getElementById("voiceStatus").innerText =
+            "Voice Assistant Stopped";
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+:root {
+  --deep-navy: #071426;
+  --blue-navy: #102A50;
+  --neon-cyan: #00D9FF;
+  --electric-blue: #168BFF;
+  --ice-white: #EAF7FF;
+}
+
+body {
+  background: linear-gradient(135deg, #071426 0%, #102A50 100%);
+  color: #EAF7FF;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+nav {
+  background: rgba(7, 20, 38, 0.85);
+  padding: 18px 40px;
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+nav a {
+  color: #EAF7FF;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00D9FF;
+  text-shadow: 0 0 8px #00D9FF;
+}
+
+.btn, button {
+  background: linear-gradient(90deg, #168BFF, #00D9FF);
+  color: #071426;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+.btn:hover, button:hover {
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+input[type="text"], input[type="url"] {
+  background: rgba(16, 42, 80, 0.6);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  color: #EAF7FF;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #00D9FF;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.card, .container {
+  background: rgba(16, 42, 80, 0.5);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
